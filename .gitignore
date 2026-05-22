@@ -1,0 +1,33 @@
+# Configuration files contain account/password details
+config.ini
+*.ini.local
+
+# Python cache/build output
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+build/
+dist/
+*.spec
+
+# Handle tool and generated handle output
+Handle/
+handles_temp.txt
+
+# Runtime logs
+logs/
+*.log
+
+# Local planning notes
+TODO_PY_IMPLEMENTATION.md
+
+# Local editor/OS files
+.vscode/
+.idea/
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.tmp
+*.temp

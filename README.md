@@ -2,11 +2,6 @@
 
 Launcher for managing and launching multiple Diablo II: Resurrected accounts.
 
-## Donate
-
-If this launcher makes your D2R routine a little easier, a coffee for the author is always appreciated:
-
-[https://buymeacoffee.com/silverwind](https://buymeacoffee.com/silverwind)
 
 ## UI Preview
 
@@ -105,3 +100,9 @@ Enable `Log Enabled` in the UI to also show runtime logs in the launcher window.
 - `Launch All` uses the saved account configuration to start all configured accounts.
 - `Close All Instances` force closes all running `D2R.exe` processes.
 - The launcher is intended for Windows. Launch and handle features are not available on non-Windows systems.
+
+## Donate
+
+If this launcher makes your D2R routine a little easier, a coffee for the author is always appreciated:
+
+[https://buymeacoffee.com/silverwind](https://buymeacoffee.com/silverwind)

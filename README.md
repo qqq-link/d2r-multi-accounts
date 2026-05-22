@@ -24,6 +24,10 @@ If this launcher makes your D2R routine a little easier, a coffee for the author
 
 ## Risk Notice
 
+- This project is a local launcher and account configuration manager. It is not a bot, gameplay automation tool, map assistant, loot helper, or farming script.
+- The launcher does not modify Diablo II: Resurrected game files and does not inject code into the game.
+- The tool is intended to help users manage their own local launch workflow, saved account entries, window titles, and account groups.
+- Use the tool responsibly and make sure it complies with the rules, terms, and policies that apply to your game account and region.
 - This launcher uses Sysinternals `handle64.exe` to inspect and close D2R handles so multiple game instances can run. Closing the wrong handle or using the tool on the wrong process can make an application unstable, crash it, or cause data loss.
 - `handle64.exe` requires elevated permissions for some operations. Only download it from Microsoft Sysinternals, and review any administrator permission prompt before approving it.
 - Account configuration is saved locally, including login details. Keep local config file private, do not commit it to Git, and do not share the folder without removing sensitive data first.

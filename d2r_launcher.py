@@ -2,6 +2,7 @@ import ctypes
 import datetime
 import os
 import re
+import shlex
 import subprocess
 import sys
 import time
@@ -26,6 +27,7 @@ SERVER_ADDRESSES = {
     "us": "us.actual.battle.net",
     "eu": "eu.actual.battle.net",
     "kr": "kr.actual.battle.net",
+    "cn": "cn.actual.battlenet.com.cn",
 }
 
 
@@ -251,7 +253,7 @@ def build_launch_args(account, global_data):
         account.get("Password", ""),
     ]
 
-    server = (account.get("Server") or global_data.get("DefaultServer") or "us").lower()
+    server = (account.get("Server") or global_data.get("DefaultServer") or "cn").lower()
     if server in SERVER_ADDRESSES:
         args.extend(["-address", SERVER_ADDRESSES[server]])
 
@@ -261,6 +263,10 @@ def build_launch_args(account, global_data):
     mod_value = account.get("ModValue", "").strip()
     if mod_value:
         args.extend(["-mod", mod_value])
+
+        mode_txt = account.get("ModeTxt", "").strip()
+        if mode_txt:
+            args.extend(shlex.split(mode_txt))
 
     return args
 

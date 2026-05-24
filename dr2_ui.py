@@ -17,7 +17,7 @@ def app_dir():
 
 APP_DIR = app_dir()
 CONFIG_PATH = APP_DIR / "config.ini"
-APP_VERSION = "1.0"
+APP_VERSION = "1.10-cn"
 APP_AUTHOR = "silverwind"
 DONATE_URL = "https://buymeacoffee.com/silverwind"
 
@@ -25,7 +25,7 @@ DEFAULT_GLOBAL = {
     "D2RGamePath": r"D:\Diablo II Resurrected\D2R.exe",
     "HandleExePath": r"Handle\handle64.exe",
     "TempFilePath": r"Handle\handles_temp.txt",
-    "DefaultServer": "us",
+    "DefaultServer": "cn",
     "WindowInitDelay": "3",
     "MenuReturnDelay": "5",
     "LogRetentionDays": "30",
@@ -36,6 +36,7 @@ SERVER_CODE_TO_DISPLAY = {
     "us": "US",
     "eu": "EU",
     "kr": "Asia",
+    "cn": "China",
 }
 SERVER_DISPLAY_TO_CODE = {display: code for code, display in SERVER_CODE_TO_DISPLAY.items()}
 SERVER_OPTIONS = list(SERVER_CODE_TO_DISPLAY.values())
@@ -47,6 +48,7 @@ ACCOUNT_COLUMNS = [
     ("Server", 9),
     ("WindowMode", 12),
     ("ModValue", 20),
+    ("modeTxt", 18),
     ("Launch", 9),
     ("Delete", 9),
 ]
@@ -252,21 +254,24 @@ class D2RLauncherUI:
         cmb_window.grid(row=row_index, column=4, sticky="nsew", padx=1, pady=1)
         ent_mod = ttk.Entry(self.account_frame, width=20)
         ent_mod.grid(row=row_index, column=5, sticky="nsew", padx=1, pady=1)
+        ent_mode_txt = ttk.Entry(self.account_frame, width=18)
+        ent_mode_txt.grid(row=row_index, column=6, sticky="nsew", padx=1, pady=1)
 
         btn_launch = ttk.Button(self.account_frame, text="Launch", command=lambda index=row_index: self.launch_account_row(index))
-        btn_launch.grid(row=row_index, column=6, sticky="nsew", padx=1, pady=1)
+        btn_launch.grid(row=row_index, column=7, sticky="nsew", padx=1, pady=1)
         btn_delete = ttk.Button(self.account_frame, text="Delete", command=lambda index=row_index: self.delete_account_row(index))
-        btn_delete.grid(row=row_index, column=7, sticky="nsew", padx=1, pady=1)
+        btn_delete.grid(row=row_index, column=8, sticky="nsew", padx=1, pady=1)
 
         if data:
             ent_display.insert(0, data.get("DisplayName", ""))
             ent_username.insert(0, data.get("Username", ""))
             ent_password.insert(0, data.get("Password", ""))
-            cmb_server.set(self._server_to_display(data.get("Server", "us") or "us"))
+            cmb_server.set(self._server_to_display(data.get("Server", DEFAULT_GLOBAL["DefaultServer"]) or DEFAULT_GLOBAL["DefaultServer"]))
             cmb_window.set(data.get("WindowMode", "Windowed") or "Windowed")
             ent_mod.insert(0, data.get("ModValue", ""))
+            ent_mode_txt.insert(0, data.get("ModeTxt", ""))
         else:
-            cmb_server.set(self._server_to_display("us"))
+            cmb_server.set(self._server_to_display(DEFAULT_GLOBAL["DefaultServer"]))
             cmb_window.set("Windowed")
 
         self.rows_data.append({
@@ -276,6 +281,7 @@ class D2RLauncherUI:
             "server": cmb_server,
             "window_mode": cmb_window,
             "mod_value": ent_mod,
+            "mode_txt": ent_mode_txt,
             "launch_button": btn_launch,
             "delete_button": btn_delete,
         })
@@ -313,6 +319,7 @@ class D2RLauncherUI:
                 "Server": self._server_to_code(row["server"].get()),
                 "WindowMode": row["window_mode"].get().strip() or "Windowed",
                 "ModValue": row["mod_value"].get().strip(),
+                "ModeTxt": row["mode_txt"].get().strip(),
             })
         return accounts
 
@@ -501,6 +508,7 @@ class D2RLauncherUI:
                 "Server": account.get("Server", "").strip(),
                 "WindowMode": account.get("WindowMode", "Windowed").strip() or "Windowed",
                 "ModValue": account.get("ModValue", "").strip(),
+                "ModeTxt": account.get("ModeTxt", "").strip(),
             })
         return accounts
 
@@ -532,6 +540,7 @@ class D2RLauncherUI:
                 "Server": account["Server"],
                 "WindowMode": account["WindowMode"],
                 "ModValue": account["ModValue"],
+                "ModeTxt": account["ModeTxt"],
             }
 
         used_group_sections = set()

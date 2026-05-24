@@ -9,6 +9,7 @@ __pycache__/
 *.pyd
 build/
 dist/
+dist-*/
 *.spec
 
 # Handle tool and generated handle output
